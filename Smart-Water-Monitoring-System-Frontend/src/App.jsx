@@ -38,7 +38,7 @@ function App() {
   // Basic project thresholds (can be adjusted later)
   const isWaterQualityGood =
     sensorData.ph >= 6.5 &&
-    sensorData.ph <= 8.5 &&
+    sensorData.ph <= 15.5 &&
     sensorData.tds <= 500 &&
     sensorData.temperature >= 0 &&
     sensorData.temperature <= 35;
