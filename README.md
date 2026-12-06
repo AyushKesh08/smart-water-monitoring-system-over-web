@@ -16,7 +16,6 @@ The dashboard provides real-time monitoring of:
 - **Backend:** Java, Spring Boot, REST APIs
 - **Frontend:** React.js, JavaScript, Axios
 - **Communication:** Wi-Fi, HTTP
-- **Data Handling:** In-memory data storage
 
 **Key Features:**
 - Real-time water parameter monitoring.
