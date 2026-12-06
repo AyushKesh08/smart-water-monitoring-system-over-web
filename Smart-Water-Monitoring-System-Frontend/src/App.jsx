@@ -14,7 +14,7 @@ function App() {
   const fetchSensorData = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:8981/api/sensors/latestData"
+        "https://smart-water-monitoring-system-over-web.onrender.com/api/sensors/latestData"
       );
 
       if (response.data) {
