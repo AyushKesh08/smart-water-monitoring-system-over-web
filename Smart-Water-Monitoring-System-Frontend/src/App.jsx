@@ -11,6 +11,22 @@ function App() {
 
   const [error, setError] = useState("");
 
+  // Theme management
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("water-dashboard-theme") || "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("water-dashboard-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prevTheme) =>
+      prevTheme === "light" ? "dark" : "light"
+    );
+  };
+
   const fetchSensorData = async () => {
     try {
       const response = await axios.get(
@@ -35,7 +51,6 @@ function App() {
     return () => clearInterval(interval);
   }, []);
 
-  // Basic project thresholds (can be adjusted later)
   const isWaterQualityGood =
     sensorData.ph >= 6.5 &&
     sensorData.ph <= 15.5 &&
@@ -45,9 +60,23 @@ function App() {
 
   return (
     <div className="dashboard">
+
       <header className="dashboard-header">
-        <h1>Smart Water Monitoring System</h1>
-        <p>Real-Time Water Quality Dashboard</p>
+
+        <div className="header-content">
+          <h1>Smart Water Monitoring System</h1>
+          <p>Real-Time Water Quality Dashboard</p>
+        </div>
+
+        <button
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+        >
+          {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
+        </button>
+
       </header>
 
       {error && <p className="error">{error}</p>}
